@@ -1,0 +1,618 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A random order bound for the multiplicity of k sigma(k)},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-1060-divisor-fibers}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 1060\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}The multiplicity of \(k\sigma(k)\)}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{prop}{Proposition}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.04}\setlength{\parskip}{2pt plus 1pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A random order bound for the\\[4pt] multiplicity of \(k\sigma(k)\)\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[3pt]
+{\small\href{\repo}{github.com/Javilop/erdos-1060-divisor-fibers}}
+\end{center}
+
+\begin{abstract}
+Let \(f(N)\) count the positive integers \(k\) with \(k\sigma(k)=N\).
+We prove the uniform bound
+\(\log\max(1,f(N))\le(0.249+o(1))\log N/\log\log N\).
+We order the prime divisors at random. Each prime reports enough
+information for the valuations at earlier primes to be recovered.
+The messages are decoded forwards and their entropy is bounded backwards.
+A second result gives the little-\(o\) bound on a family of targets for
+which counting admissible powerful divisors alone incurs a positive
+exponential rate. It uses equidistribution of roots of quadratic congruences
+to prime moduli.
+\end{abstract}
+
+\section{Results}
+
+Write \(\sigma(k)=\sum_{d\mid k}d\) and
+\[
+  f(N)=\#\{k\in\NN:k\ge 1,\ k\sigma(k)=N\}, \qquad
+  L_0=\frac{\log N}{\log\log N}.
+\]
+All logarithms are natural. The two bounds in Erd\H{o}s problem
+1060~\cite{ep} are \(\log\max(1,f(N))=o(L_0)\) and
+\(f(N)\ll (\log N)^C\) for an absolute \(C\).
+Our uniform result is partial.
+
+\begin{theorem}\label{main}
+As \(N\) tends to infinity through the positive integers,
+\[
+ f(N)\le \exp\big((0.249+o(1))L_0\big).
+\]
+\end{theorem}
+
+The chain argument recorded in~\cite{cubres} gives the coefficient
+\(\tfrac12\log(1+1/\sqrt 2)=0.267399\ldots\).
+AfwAllah~\cite{fa} uses a matching of divisibility constraints to
+obtain \(0.265\). We use the same local chains. We combine them with
+a different way of exploiting the interaction of divisibility
+constraints. The side information in our second bound is the amount
+already supplied by later primes. The cost of this code depends on how
+often two primes can contribute to one another. We account for these
+pairs explicitly.
+
+Here is the second result. A positive integer is powerful if every prime
+dividing it divides it at least twice.
+\begin{theorem}\label{barrier}
+Let \(Y\to\infty\), let \(\mathcal A\) be any set of odd primes at most
+\(Y\) with \(|\mathcal A|\gg Y/\log Y\), and put
+\[
+ N_{\mathcal A}=\prod_{p\in\mathcal A}p^2(p^2+p+1).
+\]
+Then \(\log f(N_{\mathcal A})=o(L_0)\), with \(L_0\) evaluated at
+\(N_{\mathcal A}\). Yet there are at least
+\(\exp((\tfrac14\log 2+o(1))L_0)\) powerful \(d\) such that
+\(d\sigma(d)\mid N_{\mathcal A}\).
+\end{theorem}
+
+The lower bound for powerful divisors comes from the example in
+\cite[Proposition 4A]{cubres}. The upper bound for the actual fiber
+will follow from a more general statement about the exponents and the
+sizes of the primes in a preimage.
+
+\section{The chain bound}
+
+Throughout the proof we may take \(f(N)>0\). Put
+\[
+ X=\log N,\quad y=\frac{X}{(\log X)^3},\quad
+ L=\frac{X}{\log y}\sim L_0,\quad P=\{p\mid N:p\text{ prime},\ p>y\}.
+\]
+Fix the exponents of all primes at most \(y\) in \(k\). This gives at
+most \((1+X/\log 2)^y=\exp(o(L))\) classes of preimages. Take a nonempty
+class and choose a preimage uniformly in it. For \(p\in P\) let
+\[
+ r_p=v_p(N),\qquad E_p=v_p(k),\qquad w_p=\frac{\log(2p)}{\log y}.
+\]
+The entropy \(H(E)\) of the vector \(E=(E_p:p\in P)\), in nats, is
+the logarithm of the size of the class. We have
+\begin{equation}\label{mass}
+ \sum_{p\in P}r_p\le L,\qquad
+ \sum_{p\in P}w_p r_p\le (1+o(1))L,\qquad
+ \sum_{p\in P}E_p\le L/2 .
+\end{equation}
+These follow from unique factorization and \(k^2\le N\).
+Also \(\sum_{p\in P}1/p=o(1)\). Up to \(X\) this follows by
+subtracting the two Mertens estimates at \(X\) and at \(y\).
+The remaining contribution is at most \(L/X\).
+
+For \(e>0\) let \(a(e)\) be the odd part of \(e+1\).
+A label \(a\) at \(p\) allows the positive exponents \(e\le r_p\)
+with \(a(e)=a\), and always allows zero. At each prime we take as
+alphabet the labels that arise from some positive exponent at most
+\(r_p\).
+
+\begin{lemma}[Chain injection {\cite{cubres,fa}}]\label{chain}
+For sufficiently large \(N\) a fixed label at every prime in \(P\)
+allows at most one preimage in the class.
+\end{lemma}
+\begin{proof}
+Suppose two preimages differ. At a differing prime let \(a>b\) be
+the two exponents. Since \(b+1\mid a+1\),
+\[
+ R_p=\frac{\sigma(p^a)}{\sigma(p^b)}=
+ \frac{p^{a+1}-1}{p^{b+1}-1}\in\NN,\qquad
+ 1<\frac{R_p}{p^{a-b}}\le(1-1/p)^{-1}.
+\]
+Take the products \(U,V\) of \(p^{a-b}\) on the two sides according
+as the first or the second preimage has the larger exponent. Let
+\(B,C\) be the corresponding products of \(R_p\). Then \(UB=VC\)
+and \((U,V)=1\). Hence \(B/V=C/U=t\) is a positive integer. But
+\(1<t^2=BC/(UV)\le\prod_{p\in P}(1-1/p)^{-1}=1+o(1)\), a contradiction.
+\end{proof}
+
+Given \(E\), draw a label independently at each zero with the
+distribution of the label conditional on a positive exponent at that
+prime. Use any distribution if the coordinate is always zero. Use
+the prescribed label at each positive exponent. By Lemma~\ref{chain},
+the entropy of the vector of labels minus its entropy conditional on
+\(E\) equals \(H(E)\). Subadditivity therefore gives
+\begin{equation}\label{chainH}
+ H(E)\le\sum_{p\in P} C_p,\qquad
+ C_p=\pr(E_p>0)H\big(a(E_p)\mid E_p>0\big),
+\end{equation}
+where a zero prefactor gives zero. In particular \(C_p\le H(E_p)\).
+For any strictly positive distribution \(Q_r^c\) on the labels at
+capacity \(r\), put \(c_r(0)=0\) and
+\(c_r(e)=-\log Q_r^c(a(e))\) for \(1\le e\le r\). The elementary
+cross-entropy bound gives \(C_p\le\E c_{r_p}(E_p)\).
+
+\section{A second description of the same preimage}
+
+For each \(p\in P\) and \(1\le i\le r_p\), define
+\(D_{p,i}=\{q\in P:q\mid\sigma(p^i)\}\).
+As \(p\nmid \sigma(p^i)\), the set never contains \(p\). We have
+\begin{equation}\label{out}
+ |D_{p,i}|\le\frac{\log \sigma(p^i)}{\log y}\le i w_p.
+\end{equation}
+For \(1\le r\le6\) let \(G_r=\{1,2,4\}\cap[1,r]\).
+For each \(p\) of capacity \(r\le6\) and \(i\in G_r\) choose a
+group of exactly \(i\) neighbours from \(D_{p,i}\), taking them
+in increasing order and padding with fresh dummy vertices if needed.
+All remaining members of \(D_{p,i}\) form the overflow for \(i\).
+The three possible groups at \(p\) are disjoint, since for distinct
+\(i,j\in\{1,2,4\}\)
+\[
+ \gcd(\sigma(p^i),\sigma(p^j))=\sigma(p^{\gcd(i+1,j+1)-1})=1.
+\]
+We make all these choices before seeing the preimage.
+
+Give every prime dividing \(N\), including those at most \(y\), and
+every dummy vertex an independent uniform position in \([0,1]\).
+Only the resulting order \(O\) is used. It is independent of \(E\).
+Earlier means a smaller position. For \(r=r_p\le6\) a group is
+\emph{hidden} if all of its vertices are later than \(p\).
+At \(p\) send the following message \(M_p\).
+\begin{enumerate}
+\item The main letter \(Y_p\) is \(E_p\), except that \(i\in G_r\)
+is reported as zero if its group is hidden.
+\item For every hidden group \(i\) with some earlier overflow
+neighbour, send the extra bit \(\one_{\{E_p=i\}}\).
+\end{enumerate}
+For \(r_p\ge7\), simply send \(Y_p=E_p\) without any extra bits.
+The order alone specifies which bits are required.
+
+\begin{lemma}\label{decode}
+For every order, the messages recover the exponents. The expected
+number of extra bits sent at \(p\) is at most \((w_p-1)r_p/4\).
+\end{lemma}
+\begin{proof}
+For any earlier \(q\in P\), the message at \(p\) determines the
+contribution \(v_q(\sigma(p^{E_p}))\). Indeed, a zero letter can hide
+a positive contribution to \(q\) only in the overflow, and then the
+corresponding bit is present. We now recover exponents in increasing
+order from
+\begin{equation}\label{row}
+ r_q=E_q+\sum_{\substack{p\mid N,\ p\ {\rm prime}\\p\ne q}}
+ v_q(\sigma(p^{E_p})).
+\end{equation}
+Here \(E_p\) for small primes denotes the already fixed exponent.
+Contributions from earlier large primes are known by induction and
+those from later ones by their messages.
+
+For \(i\in G_{r_p}\), write \(d=\max(i,|D_{p,i}|)\). The probability
+of the extra bit is the difference
+\[
+ \frac1{i+1}-\frac1{d+1}=
+ \frac{d-i}{(i+1)(d+1)}
+ \le (w_p-1)\frac{i}{(i+1)^2}\le\frac{w_p-1}{4}.
+\]
+This follows by asking whether \(p\) is first among itself and its
+group, and then among itself, its group and its overflow. Sum over
+at most \(r_p\) indices.
+\end{proof}
+
+\section{Reading the messages backwards}
+
+For \(p\in P\) of capacity \(r\le6\), let \(h_p\) record the hidden
+groups and put
+\[
+ S_p=\sum_{\substack{q\mid N,\ q\ {\rm prime}\\q\text{ later than }p}}
+          v_p(\sigma(q^{E_q})).
+\]
+For \(r\ge7\) use the constant pair \((h_p,S_p)=(0,0)\).
+Let \(Q_{r,h,s}\) be any probability distribution positive on the
+letters possible with these data. Define
+\(U_p=-\log Q_{r_p,h_p,S_p}(Y_p)\).
+When \(r_p\ge20\) choose the actual marginal law of \(E_p\).
+
+\begin{lemma}\label{message}
+The entropy of the exponent vector satisfies
+\[
+ H(E)\le\sum_{p\in P}\left(\E U_p+
+   \tfrac14(\log 2)(w_p-1)r_p\right).
+\]
+\end{lemma}
+\begin{proof}
+For each fixed order, \(E\) and the vector of full messages determine
+one another by Lemma~\ref{decode}. Apply the entropy chain rule to
+the messages from last to first. In the summand at \(p\), we know
+the full messages at all later primes and the order. Consequently
+\(h_p\) and \(S_p\) are available, even though we have not decoded
+the later exponents. The cross-entropy bound with the distribution
+\(Q_{r_p,h_p,S_p}\) applies to the main letter, and each extra bit
+costs at most \(\log 2\). Average over the order, using its independence
+from \(E\) and the expected bit bound.
+\end{proof}
+
+For the next calculation fix the preimage. Call a prime \(q\ne p\)
+a contributor at \(p\) if \(m_q=v_p(\sigma(q^{E_q}))>0\). For \(r=r_p\le6\)
+define the profile \(D\) to be the multiset of pairs \((j,m_q)\)
+obtained as follows. In increasing order give the groups in \(G_r\)
+indices \(0,\ldots,|G_r|-1\). If \(q\) belongs to one of them use that
+index \(j\). Otherwise use \(j=|G_r|\). Thus for \(e=E_p\)
+\begin{equation}\label{config}
+ \sum_{(j,m)\in D} m=r-e,\qquad
+ \#\{(j,m)\in D:j=\operatorname{index}(i)\}\le i
+ \quad(i\in G_r),
+\end{equation}
+counting occurrences. Put
+\[
+ B_p=\sum_{(j,m)\in D:\ j\text{ indexes a group of size 1 or 2}}m .
+\]
+For \(r\ge7\) use the empty profile and put \(B_p=0\).
+
+\paragraph{Example.}
+Suppose \(r=2,\ e=1\), and the unique contributor is one member of
+the group of size two. That group is hidden with probability \(1/3\).
+Whenever it is hidden the contributor lies later, so \(S_p=1\).
+In contrast, an outside contributor would give joint probability
+\(1/4\) for the group to be hidden and \(S_p=1\). The profile keeps
+this dependence.
+
+\paragraph{Exact law of the context and the letter.}
+For a fixed \(p\) let \(u\) be one minus its uniform position.
+For \(r\le6\), enumerate the subsets \(T\) of the occurrences in \(D\).
+The event that precisely these contributors lie later has conditional
+probability
+\[
+ u^{|T|}(1-u)^{|D|-|T|},\qquad S_p=\sum_{(j,m)\in T}m .
+\]
+Any group meeting \(D\setminus T\) is visible. Of the other groups,
+one of size \(i\) with \(a\) members in \(T\) is hidden with probability
+\(u^{i-a}\). These tests are conditionally independent since the groups
+are disjoint. Given the resulting mask, the main letter is determined
+by \(e\). Sum over \(T\) and integrate over \(0\le u\le1\).
+Let \(P_{r,e,D}(h,s,z)\) be the resulting probability of \((h,s,z)\).
+For \(r\ge7\) use the point mass at \((0,0,e)\). With the fixed
+preimage as above, the expected cost over the order is
+\begin{equation}\label{U}
+ u_r(e,D)=\sum_{h,s,z}P_{r,e,D}(h,s,z)\log\frac1{Q_{r,h,s}(z)}.
+\end{equation}
+Only positive probabilities enter the sum. In particular
+\(\E U_p=\E u_{r_p}(E_p,D_p)\), the last expectation over the
+preimage alone.
+
+\section{Reciprocal divisibilities}
+
+The local calculation benefits from a bound on the total of the
+\(B_p\). Its proof uses the classical descent for mutual quadratic
+divisibilities~\cite{mills}. Write \(s(e)=e\one_{\{e\ge3\}}\).
+
+\begin{lemma}\label{back}
+For every preimage in the class,
+\[
+ \sum_{p\in P} B_p\le\sum_{q\in P}w_qs(E_q)+O(\sqrt X).
+\]
+\end{lemma}
+\begin{proof}
+A contributor counted in \(B_p\) is some \(q\in P\) with
+\(q\mid \sigma(p^i)\), \(i\in\{1,2\}\), and
+\(p\mid \sigma(q^{E_q})\). For any fixed \(q\) with \(E_q\ge3\),
+its total contribution over \(p\) is at most
+\(\log\sigma(q^{E_q})/\log y\le w_q E_q\).
+
+It remains to consider \(E_q\in\{1,2\}\). Linear divisibility in
+both directions is impossible for distinct odd primes. For a mixed
+pair suppose, after relabelling, that \(p\mid q+1\) and
+\(q\mid p^2+p+1\). Then \(q\ge2p-1\). The positive quotient
+\((p^2+p+1)/q\) is \(-1\) modulo \(p\) and is smaller than \(p-1\)
+for \(p\ge5\), which is impossible.
+
+In the quadratic case order the primes as \(a<b\). They are coprime
+and satisfy
+\[
+ a^2+a+b^2+b+1=Kab,\qquad K\in\NN .
+\]
+Replacing \(b\) by the other root \(b'=(a^2+a+1)/b=Ka-1-b\)
+preserves this equation. For \(a\ge2\) it gives \(0<b'<a\), since
+\(b\ge a+1\) and \(a+1\nmid a^2+a+1\).
+At \(a=1\) the larger entry must divide \(3\), giving the pair
+\((1,3)\) and \(K=5\). Reversing the descent, every pair occurs
+consecutively in \(1,3,13,61,\ldots\), with recurrence
+\(a_{j+1}=5a_j-a_{j-1}-1\). In particular the entries at least double.
+If \(m\) distinct primes of this sequence divide \(N\), then
+\(\log N\gg m^2\). There are at most \(2m\) directed pairs of them
+in the sequence, and each contributes at most \(r_p\le6\) to \(B_p\).
+\end{proof}
+
+\section{The finite calculation}
+
+Fix the following rational parameters, with the displayed decimals exact.
+\[
+ t=.245,\qquad \lambda=.3425,\qquad \beta=.008,\qquad A=.07775 .
+\]
+
+\begin{lemma}\label{table}
+For each \(1\le r\le19\) the distributions can be chosen so that for
+every \(0\le e\le r\) and every profile allowed by \eqref{config}
+(empty if \(r\ge7\)),
+\begin{equation}\label{price}
+ (1-t)c_r(e)+t u_r(e,D)-\lambda e+\beta\big(s(e)-B\big)\le Ar .
+\end{equation}
+Here \(B\) is the sum for groups of sizes one and two in the profile.
+\end{lemma}
+
+\begin{proof}[Proof by rational certificate]
+The witness is \texttt{checks/prices.json} in the
+\href{\repo/tree/main/checks}{accompanying repository}.
+For each \(r\) its first array lists positive integer weights on the
+chain labels in increasing numerical order. Its dictionary gives
+positive integer weights on the main letters, keyed by context
+\((h,s)\) and then by letter. Bit \(j\) in \(h\) is set exactly when
+group \(j\) is hidden. In every distribution divide by the sum of
+the listed weights. Unlisted letters have probability zero, and the
+check requires every possible letter in every occurring context.
+
+For reproducibility, the full comparison is as follows.
+\begin{enumerate}
+\item For \(r\le6\), loop over \(e=0,\ldots,r\) and list the
+nondecreasing sequences of pairs \((j,m)\), in lexicographic order,
+satisfying \eqref{config}. The empty sequence is included for \(e=r\).
+For \(r\ge7\) use the empty sequence for every \(e\).
+\item Compute \eqref{U} by the subset rule above it, expanding each
+factor \(1-u^d\) and integrating each monomial by
+\(\int_0^1u^a(1-u)^b\,du=1/((a+b+1)\binom{a+b}{a})\).
+The resulting weights must be positive on their support and sum to one.
+\item Bound each negative logarithm by rounding up in units of \(10^{-12}\).
+For the ratio \(M/m\) of total mass to the selected mass, write
+\(M/m=2^k x\) with \(1\le x<2\). Use
+\[
+  \log x\le 2\sum_{j=0}^{13}\frac{z^{2j+1}}{2j+1}
+       +\frac{2z^{29}}{29(1-z^2)},\qquad z=\frac{x-1}{x+1}.
+\]
+This follows from the power series, and also applies at \(x=2\)
+for the term \(k\log 2\). Round upwards after adding that term.
+Substitute the bounds into \eqref{price} and compare integers after
+clearing denominators.
+\end{enumerate}
+The following are upper bounds for the left side of \eqref{price}
+divided by \(r\), rounded up to millionths. For a range of \(r\) the
+largest value is shown.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\(r\)&1&2&3&4&5&6&7--10&11--19\\
+\midrule
+Cases&3&12&29&133&308&665&38&144\\
+Millionths&4936&77305&56436&77206&64294&64936&74877&52663\\
+\bottomrule
+\end{tabular}
+\end{center}
+All bounds are below \(77750\). The calculation in
+\texttt{checks/check.py} and the data above require no floating-point
+assumptions. The choice of the weights can be checked without reproducing
+the search for them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For \(r_p\le19\), taking expectations in Lemma~\ref{table} gives
+\begin{equation}\label{averaged}
+ (1-t)C_p+t\E U_p\le
+ Ar_p+\lambda\E E_p+\beta\E\big(B_p-s(E_p)\big).
+\end{equation}
+For \(r_p\ge20\) the left side is at most \(H(E_p)\) by the choice
+of \(Q\) and \eqref{chainH}. Applying the entropy bound with a
+geometric distribution on the nonnegative integers gives
+\[
+ H(E_p)-(\lambda-\beta)\E E_p
+ \le-\log(1-\exp(-(\lambda-\beta)))<\log4<20 A.
+\]
+Indeed \(\lambda-\beta>1/3\), so \(\exp(\lambda-\beta)>4/3\).
+Thus \eqref{averaged} holds for these primes too, as \(B_p=0\)
+and \(s(E_p)\le E_p\).
+
+Combine \eqref{chainH} with weight \(1-t\) and Lemma~\ref{message}
+with weight \(t\). Summing \eqref{averaged} and using Lemma~\ref{back}
+gives
+\[
+\begin{split}
+ H(E)&\le A\sum_p r_p+\lambda\sum_p\E E_p
+       +\left(\beta+\tfrac14t\log2\right)\sum_p(w_p-1)r_p
+       +O(\sqrt X)\\
+ &\le A\sum_p w_p r_p+\lambda L/2+O(\sqrt X).
+\end{split}
+\]
+Here the sums are over \(P\), and \(\beta+t\log(2)/4<A\).
+By \eqref{mass} the last line is at most
+\((A+\lambda/2+o(1))L=(0.249+o(1))L\).
+The estimate is uniform in the fixed small exponents, so summing over
+their \(\exp(o(L))\) possibilities gives the theorem.
+\end{proof}
+
+\section{When the primes lie on the logarithmic scale}
+
+A different argument applies when the exponents give rise to quadratic
+and linear factors and the relevant primes have size comparable with
+\(\log N\). We first show why it is important here that both entries in
+a divisibility relation be primes.
+
+\begin{lemma}\label{dfi}
+Fix \(0<c<C\) and an irreducible quadratic \(F\in\mathbb Z[t]\)
+of negative discriminant. The number of pairs of primes
+\(p,q\in[cx,Cx]\) with \(q\mid F(p)\) is \(o_{c,C,F}(x/\log x)\).
+\end{lemma}
+\begin{proof}
+Fix a primorial \(M>C/c\). For all sufficiently large \(x\), write
+\(p=Mz+a\) with \(1\le a\le M\) coprime to \(M\).
+Then \(0\le z/q\le C/(cM)<1\), so a root modulo \(q\) and the
+class \(a\) determine \(p\).
+
+Apply the theorem of Duke, Friedlander and Iwaniec~\cite{dfi}
+to the fixed polynomial \(F(Mt+a)\), dividing by its content.
+It is still irreducible of negative discriminant. Primes dividing
+the content are outside the range once \(x\) is large. The roots
+modulo primes \(q\le Cx\), represented by their least nonnegative
+residue divided by \(q\), are equidistributed in \([0,1]\).
+There are at most \(2\pi(Cx)+O_{F,M}(1)\) of them.
+Thus for each \(a\) the interval in question accounts for at most
+\[
+ \left(\frac{2C}{cM}+o_{F,M,c,C}(1)\right)\pi(Cx)
+\]
+roots. Sum over the \(\varphi(M)\) classes, take the upper limit
+after division by \(x/\log x\), and then let \(M\) tend to infinity
+through primorials. The result follows from \(\varphi(M)/M\to0\).
+\end{proof}
+
+\begin{theorem}\label{band}
+Fix \(C>0\) and \(0\le\delta<1/2\).
+Count only preimages \(k\) for which at most \(\delta L_0\) distinct
+primes \(p\mid k\) violate
+\[
+ p\le C X,\qquad v_p(k)\in\{1,2,3,5\}.
+\]
+Their number is at most \(\exp((h(\delta)+o(1))L_0)\), where
+\(h(t)=-t\log t-(1-t)\log(1-t)\) and \(h(0)=0\).
+\end{theorem}
+\begin{proof}
+Fix the exponents at primes at most \(y\) as before. Among the
+remaining primes there are at most \(L\) pairs \((p,e)\) with
+\(1\le e\le r_p\). Record the positive exponents at the exceptional
+primes as a subset of these pairs. The sum of the binomial
+coefficients up to \(\delta L_0\) costs at most
+\((h(\delta)+o(1))L_0\) in the logarithm, by Stirling's formula.
+This also fixes all exponents above \(CX\) since any unrecorded prime
+there has exponent zero.
+
+Fix a small \(c\in(0,\min(C,1/2))\). In the band \([cX,CX]\), mark
+each \(p\) for which some \(q\) in the band divides a number
+\[
+ p^2+p+1,\quad p^2+1,\quad p^2-p+1 .
+\]
+Lemma~\ref{dfi} marks \(o_{c,C}(L_0)\) primes. Record the positive
+exponents at all marked primes and at all primes between \(y\) and
+\(cX\). These require at most \((c+o_{c,C}(1))L_0\) pairs by the
+prime number theorem, giving an additional logarithmic cost at most
+\((h(c)+o_{c,C}(1))L_0\).
+
+Recover the remaining exponents in decreasing order using
+\eqref{row}. For \(e=1,2,3,5\) all factors of \(\sigma(p^e)\) are
+accounted for by \(p+1\) and the three displayed quadratics. No
+unrecorded source can contribute through a quadratic to a prime in
+the band. All prime factors of \(p+1\) are smaller than \(p\) for
+\(p>2\), so any linear contribution comes from an exponent already
+known. The recovery is unique. Let \(c\downarrow0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{barrier}]
+Put \(N=N_{\mathcal A}\). We have \(X\asymp Y\) and
+\(X\sim4|\mathcal A|\log Y\), since for any fixed \(\epsilon>0\)
+only \(o(|\mathcal A|)\) of the primes can lie below \(Y^{1-\epsilon}\).
+Each subset of \(\mathcal A\) gives a different powerful divisor by
+multiplying the squares of its elements. This proves the claimed
+lower bound. Using the full subset also gives \(f(N)\ge1\).
+
+The target \(N\) is odd. Hence all exponents in a preimage are even.
+For \(q>2Y\) we have \(v_q(N)\le1\). Indeed, \(q^2>p^2+p+1\) for
+\(p\le Y\), and two distinct roots \(p,p'\) in the defining set
+would give \(q\mid p+p'+1\le 2Y\).
+For \(cY\le q\le 2Y\), if \(v_q(N)\ge4\), at least one of the
+quadratic factors must contribute. For sources \(p\ge cY\) there are
+\(o_c(Y/\log Y)\) such pairs by Lemma~\ref{dfi}. Each source
+\(p<cY\) contributes at most one distinct prime \(q\ge cY\),
+since \(p^2+p+1<(p+1)^2\). Including the primes below \(cY\)
+and then letting \(c\downarrow0\), we have \(o(L_0)\) primes with
+\(v_q(N)\ge4\). Take \(C\) so large that \(2Y\le CX\). Every
+preimage satisfies the conditions of Theorem~\ref{band} for each
+fixed positive \(\delta\) once \(Y\) is large. Let \(\delta\downarrow0\).
+\end{proof}
+
+\section{Proof and verification scope}
+
+The \href{\repo}{GitHub repository for this paper} contains the
+article, the rational witness, two independent implementations of
+the order probabilities, and Lean~4 proofs of finite steps.
+Run \texttt{python3 -B checks/check.py} in the repository to
+check all \(1332\) comparisons. The counts for \(r\le6\) cover
+\(1150\) profiles. One implementation integrates polynomials in the
+random position. The other counts possible sets of predecessors in
+a permutation. The two distributions are compared entry by entry.
+
+The Lean module \texttt{Decoding} formalizes message recovery for a
+finite ordered system with prescribed contributions. It proves that
+messages determine contributions to earlier vertices, that the later
+context is available, and that decoding recovers the assignment under
+the incidence and valuation hypotheses. The kernel checks the integer
+price inequalities in \texttt{Prices} and the aggregate arithmetic in
+\texttt{Bounds}. The integer inputs are regenerated from the rational
+calculation by \texttt{checks/emit.py}. In that step the expected
+main cost is rounded up once more to a multiple of \(10^{-12}\).
+The construction and exhaustiveness of the profiles, the logarithmic
+estimates, the entropy argument, the number theory and the asymptotic
+conclusions are justified in the paper. We make no claim of an
+end-to-end formalization of the theorems.
+
+\paragraph{Acknowledgement.}
+Javi Lopez used OpenAI Codex extensively in the research, proof
+development, checking, programming and writing.
+
+\begin{thebibliography}{9}
+\bibitem{ep}
+T.~Bloom, editor.
+\href{https://www.erdosproblems.com/1060}{Erd\H{o}s problem 1060}.
+See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1060.lean}{Formal Conjectures statements}.
+
+\bibitem{cubres}
+\texttt{cubres}, repository.
+\href{https://github.com/cubres/erdos-1060-research/blob/c039361f47e67e10a4672e7259e03868ed093cce/research/report-source.md}{\emph{Erd\H{o}s Problem 1060 Research Note}}.
+See Lemma A, Theorem A and Proposition 4A, and the attribution there to
+the supplied manuscript \emph{Divisibility-chain packing and the
+multiplicity of \(k\sigma(k)\)}. Repository version of 22 December 2026.
+
+\bibitem{fa}
+F.~AfwAllah.
+\href{https://github.com/srfahd/erdos-1060/blob/64a6044703e5fcb93427a86b73e437af3d9b1ac2/proof.md}{\emph{Bounding the number of solutions of
+\(k\sigma(k)=n\)}}. Research note, 21 December 2026.
+
+\bibitem{mills}
+W.~H.~Mills.
+\href{https://msp.org/pjm/1953/3-1/pjm-v3-n1-p15-p.pdf}{\emph{A system of quadratic Diophantine equations}}.
+\emph{Pacific Journal of Mathematics} \textbf{3} (1953), 209--220.
+
+\bibitem{dfi}
+W.~Duke, J.~B.~Friedlander and H.~Iwaniec.
+\href{https://annals.math.princeton.edu/1995/141-2/p08}{\emph{Equidistribution
+of roots of a quadratic congruence to prime moduli}}.
+\emph{Annals of Mathematics} \textbf{141} (1995), 423--441.
+\end{thebibliography}
+\end{document}
