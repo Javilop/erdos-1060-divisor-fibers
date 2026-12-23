@@ -46,10 +46,10 @@ We prove the uniform bound
 We order the prime divisors at random. Each prime reports enough
 information for the valuations at earlier primes to be recovered.
 The messages are decoded forwards and their entropy is bounded backwards.
-A second result gives the little-\(o\) bound on a family of targets for
-which counting admissible powerful divisors alone incurs a positive
-exponential rate. It uses equidistribution of roots of quadratic congruences
-to prime moduli.
+For targets built from the squares of odd primes up to \(Y\), we
+obtain a bound of order \(Y/(\log Y)^2\) for the logarithm of the
+multiplicity. We count repeated divisibilities by sieving two prime
+lifts of quadratic roots together with the prime modulus.
 \end{abstract}
 
 \section{Results}
@@ -73,32 +73,33 @@ As \(N\) tends to infinity through the positive integers,
 
 The chain argument recorded in~\cite{cubres} gives the coefficient
 \(\tfrac12\log(1+1/\sqrt 2)=0.267399\ldots\).
-AfwAllah~\cite{fa} uses a matching of divisibility constraints to
-obtain \(0.265\). We use the same local chains. We combine them with
-a different way of exploiting the interaction of divisibility
-constraints. The side information in our second bound is the amount
-already supplied by later primes. The cost of this code depends on how
-often two primes can contribute to one another. We account for these
-pairs explicitly.
+Davis~\cite{davis} used adaptive chains and capacity tests to obtain
+\(0.08445+\tfrac12\log(10/7)=0.262787\ldots\).
+AfwAllah~\cite{fa} gave \(0.265\) by matching divisibility constraints.
+We combine the chains with a second description of the same preimage.
+The receiver uses one order of the primes to decode. In the reverse
+order, the amount already supplied to a valuation is side information.
+The cost depends on how often two primes can contribute to one another.
 
 Here is the second result. A positive integer is powerful if every prime
 dividing it divides it at least twice.
 \begin{theorem}\label{barrier}
-Let \(Y\to\infty\), let \(\mathcal A\) be any set of odd primes at most
-\(Y\) with \(|\mathcal A|\gg Y/\log Y\), and put
+Let \(Y\ge3\), let \(\mathcal A\) be any set of odd primes at most
+\(Y\), and put \(N_{\mathcal A}=\prod_{p\in\mathcal A}p^2(p^2+p+1)\).
+Uniformly in \(\mathcal A\),
 \[
- N_{\mathcal A}=\prod_{p\in\mathcal A}p^2(p^2+p+1).
+ \log f(N_{\mathcal A})\ll Y/(\log Y)^2.
 \]
-Then \(\log f(N_{\mathcal A})=o(L_0)\), with \(L_0\) evaluated at
-\(N_{\mathcal A}\). Yet there are at least
+If \(|\mathcal A|\gg Y/\log Y\), then this is \(O(L_0/\log\log N_{\mathcal A})\),
+with \(L_0\) evaluated at \(N_{\mathcal A}\). Yet there are at least
 \(\exp((\tfrac14\log 2+o(1))L_0)\) powerful \(d\) such that
 \(d\sigma(d)\mid N_{\mathcal A}\).
 \end{theorem}
 
-The lower bound for powerful divisors comes from the example in
-\cite[Proposition 4A]{cubres}. The upper bound for the actual fiber
-will follow from a more general statement about the exponents and the
-sizes of the primes in a preimage.
+The lower bound for powerful divisors is the example in
+\cite[Proposition 4A]{cubres}. The upper bound for genuine preimages
+uses a second factorial moment extending the ascending-pair sieve
+of Davis~\cite{davisquad}.
 
 \section{The chain bound}
 
@@ -461,10 +462,11 @@ their \(\exp(o(L))\) possibilities gives the theorem.
 
 \section{When the primes lie on the logarithmic scale}
 
-A different argument applies when the exponents give rise to quadratic
-and linear factors and the relevant primes have size comparable with
-\(\log N\). We first show why it is important here that both entries in
-a divisibility relation be primes.
+Davis~\cite{davisquad} applied quadratic root equidistribution
+to the pairs needed here and then obtained a stronger estimate for
+ascending pairs by a sieve. We give the equidistribution argument
+and its exceptional-set consequence to distinguish the
+qualitative reduction from the estimate for repeated factors below.
 
 \begin{lemma}\label{dfi}
 Fix \(0<c<C\) and an irreducible quadratic \(F\in\mathbb Z[t]\)
@@ -493,7 +495,7 @@ after division by \(x/\log x\), and then let \(M\) tend to infinity
 through primorials. The result follows from \(\varphi(M)/M\to0\).
 \end{proof}
 
-\begin{theorem}\label{band}
+\begin{theorem}[Exceptional exponents, after Davis]\label{band}
 Fix \(C>0\) and \(0\le\delta<1/2\).
 Count only preimages \(k\) for which at most \(\delta L_0\) distinct
 primes \(p\mid k\) violate
@@ -533,29 +535,206 @@ the band. All prime factors of \(p+1\) are smaller than \(p\) for
 known. The recovery is unique. Let \(c\downarrow0\).
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{barrier}]
-Put \(N=N_{\mathcal A}\). We have \(X\asymp Y\) and
-\(X\sim4|\mathcal A|\log Y\), since for any fixed \(\epsilon>0\)
-only \(o(|\mathcal A|)\) of the primes can lie below \(Y^{1-\epsilon}\).
-Each subset of \(\mathcal A\) gives a different powerful divisor by
-multiplying the squares of its elements. This proves the claimed
-lower bound. Using the full subset also gives \(f(N)\ge1\).
 
-The target \(N\) is odd. Hence all exponents in a preimage are even.
-For \(q>2Y\) we have \(v_q(N)\le1\). Indeed, \(q^2>p^2+p+1\) for
-\(p\le Y\), and two distinct roots \(p,p'\) in the defining set
-would give \(q\mid p+p'+1\le 2Y\).
-For \(cY\le q\le 2Y\), if \(v_q(N)\ge4\), at least one of the
-quadratic factors must contribute. For sources \(p\ge cY\) there are
-\(o_c(Y/\log Y)\) such pairs by Lemma~\ref{dfi}. Each source
-\(p<cY\) contributes at most one distinct prime \(q\ge cY\),
-since \(p^2+p+1<(p+1)^2\). Including the primes below \(cY\)
-and then letting \(c\downarrow0\), we have \(o(L_0)\) primes with
-\(v_q(N)\ge4\). Take \(C\) so large that \(2Y\le CX\). Every
-preimage satisfies the conditions of Theorem~\ref{band} for each
-fixed positive \(\delta\) once \(Y\) is large. Let \(\delta\downarrow0\).
+\section{Repeated prime divisors of quadratic values}
+
+For Theorem~\ref{barrier} fix \(F(t)=t^2+t+1\) and put
+\[
+ M_q=\#\{p\le Y:p\text{ prime},\ q\mid F(p)\}.
+\]
+It matters whether a single prime \(q\) occurs for two different
+sources. Counting the sources separately loses a logarithm.
+
+\begin{lemma}\label{lifts}
+Let \(Y^{9/10}\le Q\le 2Y\), \(D=1+Y/Q\). Over primes \(Q<q\le2Q\),
+\[
+ \sum_q M_q\ll \frac{DQ}{\log^2 Q},\qquad
+ \sum_q M_q(M_q-1)\ll \frac{D^2Q}{\log^3 Q}.
+\]
+\end{lemma}
+
+\begin{proof}
+We extend the parametrization and sieve of Davis~\cite{davisquad}
+to count distinct prime lifts at the same modulus. We may assume
+\(Q\) large.
+
+\paragraph{Representing the root.}
+Given \(q\mid F(p)\), take a nonzero difference \((u,v)\) of two
+points of \(\{0,\ldots,\floor{\sqrt q}\}^2\) with the same value of
+the first coordinate minus \(p\) times the second modulo \(q\).
+Such points exist by counting. The form \(T=u^2+uv+v^2\) is a
+positive multiple of \(q\) less than \(3q\).
+An even value requires both coordinates even, so \(T=q\).
+If \(|u|>|v|\), apply \((u,v)\mapsto(-u-v,u)\), which preserves
+the form and the congruence since \(p^2+p+1\equiv0\bmod q\).
+A sign change now gives \(v>0\), \(|u|\le2v\). In particular
+\(v\asymp\sqrt Q\) and \((u,v)=1\).
+
+Take \(1\le k<v\) with \(uk\equiv-1\bmod v\). The integer
+\(z=(u+kT)/v\) is in \((0,q)\) and is congruent to \(p\bmod q\).
+The roots of \(F\bmod q\) are \(z\) and \(-1-z\). We therefore
+have to sieve \(T\) and \(P=z+iT\), and for the second bound also
+one of
+\[
+ P'=z+jT\quad (j\ne i),\qquad
+ P'=-1-z+jT .
+\]
+The indices range from zero to \(\ceil{Y/Q}+1\). These data
+determine the ordered tuple. For the upper bound we retain only the
+ranges on \(u,k,v,i,j\), the inverse congruence, and the sieve
+conditions. All primes being counted exceed \(v^{1/10000}\), as
+each source \(p\) must satisfy \(F(p)\ge q\).
+
+\paragraph{Distribution with \(v\) fixed.}
+For \((d,v)=1\) each residue pair of \(u,k\bmod d\) occurs
+\begin{equation}\label{inv}
+ 4\varphi(v)/d^2+O(v^{3/5})
+\end{equation}
+times in these ranges subject to \(uk\equiv-1\bmod v\).
+Here and below the estimates are uniform in the lift indices.
+Expand the two progression counts by Fourier inversion modulo \(v\).
+Their lengths are \(4v/d+O(1)\) and \(v/d+O(1)\).
+Frequency \((0,0)\) gives the main term up to \(O(1)\).
+Each normalized Fourier coefficient at \(h\) is
+\(O((1+\|dh\|_v)^{-1})\) by geometric summation, where the norm
+means distance to \(v\mathbb Z\). The complete sum on the inverse
+graph at frequencies \(h,j'\) is bounded by
+\(\tau(v)\sqrt{v\gcd(h,j',v)}\) by the Weil bound~\cite{ik},
+where \(\tau\) counts divisors.
+For \(a\mid v\) the sum of these coefficient bounds over nonzero
+multiples of \(a\bmod v\) is \(O(\log(2v)/a)\) since \(d\) permutes
+them. Majorizing the square root of the gcd by the sum of
+\(\sqrt a\) over its divisors, the combined error off the origin is
+\[
+ \ll\tau(v)\sqrt v\sum_{a\mid v}\sqrt a
+ \left(\frac{\log(2v)}a+\frac{\log^2(2v)}{a^2}\right)
+ \ll v^{3/5}.
+\]
+
+\paragraph{Local factors.}
+Use primes \(5\le\ell\le v^{1/10000}\) with \(\ell\nmid v\).
+Let \(a=1\) for the first bound, \(a=2\) for the second, and
+let \(g(\ell)\) be the fraction of pairs modulo \(\ell\) for which
+at least one of the \(a+1\) quantities being sieved vanishes.
+Write \(\nu_\ell=2\one_{\ell\equiv1\bmod 3}\).
+Exactly \(\nu_\ell\) choices of \(u\) make \(T=0\bmod\ell\).
+For every other \(u\), the variable \(z\) is uniform as \(k\)
+varies. The two exclusions on \(z\) in the reflected case coincide
+only if \((i+j)T=1\bmod\ell\), for at most two values of \(u\).
+In the same-root case they coincide precisely at primes dividing
+\(h=|i-j|\). Put \(h=1\) in all other cases. Consequently
+\(0<g(\ell)\le4/\ell\) and
+\[
+ 1-g(\ell)=(1-\nu_\ell/\ell)(1-a/\ell)+O(\ell^{-2})
+ \qquad(\ell\nmid h).
+\]
+For \(\ell\mid h\) replace \(a\) by one.
+
+\paragraph{Upper sieve.}
+Let \(W\) be the product of the sieve primes, \(R=v^{1/100}\),
+and extend \(g\) multiplicatively on divisors of \(W\).
+For \(d\mid W\) the Chinese remainder theorem and \eqref{inv}
+count pairs for which \(d\) divides the product being sieved as
+\(4\varphi(v)g(d)+O(d^2 v^{3/5})\).
+Put \(w(\ell)=g(\ell)/(1-g(\ell))\), extend multiplicatively,
+and let \(G=\sum_{d\mid W,\,d\le R}w(d)\).
+The Selberg upper bound here is
+\[
+ \frac{4\varphi(v)}{G}+O(R^6v^{3/5}).
+\]
+Indeed, for \(d\mid W\), \(d\le R\), define weights by triangular
+inversion of
+\(\sum_{d:\,b\mid d}\lambda_d g(d)=\mu(b)w(b)/G\)
+for \(b\mid W,\ b\le R\), where \(\mu\) is the M\"obius function.
+Then \(\lambda_1=1\), and
+\[
+ |\lambda_d|=\frac{\sum_{s\mid d}w(s)}G
+ \sum_{\substack{t\mid W,\ t\le R/d\\(t,d)=1}}w(t)\le1
+\]
+since all \(st\) are distinct divisors up to \(R\).
+Squaring the sum of weights over divisors of the product being
+sieved majorizes the indicator of surviving. The quadratic main
+factor equals \(1/G\) by the identity
+\(g([d,e])=g(d)g(e)\sum_{b\mid(d,e)}1/w(b)\), with brackets
+denoting least common multiple. There are at most \(R^2\)
+remainder terms with modulus at most \(R^2\).
+
+Under the probability measure proportional to \(w\) on all divisors
+of \(W\), the mean log divisor is
+\(\sum_{\ell\mid W}g(\ell)\log\ell\le4\log(v^{1/10000})+O(1)
+<\tfrac12\log R\).
+Thus \(1/G\le2\prod_{\ell\mid W}(1-g(\ell))\).
+By the Mertens estimates for primes and for primes \(1\bmod 3\),
+the resulting bound at fixed \(v,i,j\) is
+\[
+ \ll\frac{v B(v)B(h)}{(\log v)^{a+1}}+v^{0.66},
+ \qquad B(t)=\prod_{\substack{\ell\mid t\\\ell\ge5\ {\rm prime}}}
+ (1+20/\ell).
+\]
+Indeed the two main local factors cost respectively one and \(a\)
+logarithms. The relative errors off \(vh\) are summable, and
+\(B(v)B(h)\) covers all omitted or coincident exclusions.
+Expanding the product and using \(\prod_\ell(1+20/\ell^2)<\infty\)
+gives \(\sum_{t\le H}B(t)\ll H\).
+Hence summing \(B(h)\) over the lift indices costs \(O(D^a)\).
+Summing over \(v\asymp\sqrt Q\) proves the bounds, with total error
+\(O(D^aQ^{0.83})\).
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{barrier}]
+Write \(N=N_{\mathcal A}\), \(r_q=v_q(N)\) and \(H=Y/\log Y\).
+Since \(N\) is odd, all exponents of any preimage are even.
+For \(q>2Y\) we have \(r_q\le1\). Indeed \(q^2>F(p)\), and two
+different sources \(p,p'\in\mathcal A\) would force
+\(q\mid p+p'+1\le2Y\). Such a \(q\) cannot divide the preimage.
+
+Record its exponents at all primes \(q\le H\), and also at
+\(H<q\le2Y\) with \(r_q\ge4\). We bound the logarithm of the number
+of records by summing \(\log(1+r_q)\) at the recorded primes.
+The part below \(2Y^{9/10}\) costs \(O(Y^{9/10}\log Y)\), since
+\(\log N\ll Y\). Above \(Y^{9/10}\) one has \(r_q\le2+2M_q\)
+as \(q^3>F(p)\). For \(Q=H/2^j\), \(j\ge1\), \(Q\ge Y^{9/10}\),
+concavity of the logarithm, the prime number theorem and the first
+bound of Lemma~\ref{lifts} give
+\[
+ \sum_{Q<q\le2Q}\log(1+r_q)
+ \ll \frac Q{\log Y}\log\left(3+\frac Y{Q\log Y}\right).
+\]
+The sum over these intervals is \(O(Y/\log^2Y)\), since
+\(\sum_{j\ge1}(1+j)2^{-j}<\infty\).
+
+Above \(H\), recorded primes with \(M_q\ge2\) cost
+\(O(M_q(M_q-1))\) each. Apply the second bound of
+Lemma~\ref{lifts} at \(Q=2^jH\le2Y\), \(j\ge0\), to obtain a total
+\(O(Y^2/(H\log^3Y))\). If \(M_q=1\), recording requires
+\(F(p)=bq^2\) with \(b\ll\log^2Y\). Thus
+\(x=2p+1,\ y'=2q\) satisfy \(x^2-b(y')^2=-3\).
+For fixed \(b\), the ratio \(t>1\) of two distinct positive values
+\(x+y'\sqrt b\) satisfies \(t+1/t\in(2/3)\mathbb Z\) by conjugation.
+Consequently \(t+1/t\ge8/3\), hence \(t>2\).
+The value determines the two coordinates by the equation, even for
+square \(b\). As the values lie between \(1\) and \(O(Y)\), we
+obtain \(O(\log^3Y)\) pairs in all, each of bounded cost.
+
+Finally two preimages with the same record can differ only at
+exponents zero and two. Cancelling common local factors leaves
+coprime squares \(U^2,V^2\) and
+\(U^2\sigma(U^2)=V^2\sigma(V^2)\).
+Then \(t=\sigma(U^2)/V^2=\sigma(V^2)/U^2\) is an integer.
+A difference would give
+\[
+ 1<t^2\le\prod_{H<q\le2Y}(1-1/q)^{-1}=1+o(1),
+\]
+which is impossible. The record is injective.
+
+If \(|\mathcal A|\gg Y/\log Y\), then
+\(\log N\sim4|\mathcal A|\log Y\asymp Y\), by discarding primes
+below \(Y^{1-\epsilon}\) and then taking \(\epsilon\downarrow0\).
+The comparison constant may depend on the implied density bound.
+Each subset of \(\mathcal A\) supplies a different powerful divisor
+by multiplying the squares of its elements. This gives
+\(2^{|\mathcal A|}=\exp((\tfrac14\log 2+o(1))L_0)\), as claimed.
+\end{proof}
 \section{Proof and verification scope}
 
 The \href{\repo}{GitHub repository for this paper} contains the
@@ -566,6 +745,9 @@ check all \(1332\) comparisons. The counts for \(r\le6\) cover
 \(1150\) profiles. One implementation integrates polynomials in the
 random position. The other counts possible sets of predecessors in
 a permutation. The two distributions are compared entry by entry.
+The separate script \texttt{checks/lifts.py} tests finite examples of the
+residue counts, the lifted pairs, the norm equation and the last recovery
+step of Theorem~\ref{barrier}.
 
 The Lean module \texttt{Decoding} formalizes message recovery for a
 finite ordered system with prescribed contributions. It proves that
@@ -583,7 +765,8 @@ end-to-end formalization of the theorems.
 
 \paragraph{Acknowledgement.}
 Javi Lopez used OpenAI Codex extensively in the research, proof
-development, checking, programming and writing.
+development, checking, programming and writing. Anthropic Claude
+reviewed an earlier draft.
 
 \begin{thebibliography}{9}
 \bibitem{ep}
@@ -598,6 +781,24 @@ See also the
 See Lemma A, Theorem A and Proposition 4A, and the attribution there to
 the supplied manuscript \emph{Divisibility-chain packing and the
 multiplicity of \(k\sigma(k)\)}. Repository version of 22 December 2026.
+
+\bibitem{davis}
+C.~Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/fcb8f0aedc0fc6815ad34e4ae4715a3af0fe1456/research/erdos-1060-divisor-sum/README.md}{Adaptive chains}
+and \href{https://github.com/1337isnot1337/solved-conjectures/blob/fcb8f0aedc0fc6815ad34e4ae4715a3af0fe1456/research/erdos-1060-divisor-sum/CAPACITY.md}{capacity tests} for Erd\H{o}s problem 1060.
+Research notes, December 2026.
+
+\bibitem{davisquad}
+C.~Davis.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/c152af807b65c2799f351f8fee359da4f9a33564/research/erdos-1060-divisor-sum/QUADRATIC.md}{Quadratic roots}
+and \href{https://github.com/1337isnot1337/solved-conjectures/blob/fcb8f0aedc0fc6815ad34e4ae4715a3af0fe1456/research/erdos-1060-divisor-sum/SIEVE.md}{the ascending-pair sieve}.
+Research notes on Erd\H{o}s problem 1060, December 2026.
+
+\bibitem{ik}
+H.~Iwaniec and E.~Kowalski.
+\emph{Analytic Number Theory}. American Mathematical Society, 2004.
+\href{https://people.math.ethz.ch/~kowalski/ik-ant-exp-sums.pdf}{Chapter 11},
+Corollary 11.12.
 
 \bibitem{fa}
 F.~AfwAllah.
