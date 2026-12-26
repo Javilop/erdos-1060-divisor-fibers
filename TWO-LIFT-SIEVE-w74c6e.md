@@ -141,3 +141,5 @@ by Mertens since $\log(2Y)/\log H\to1$. Hence the records are injective for larg
 - **The external equidistribution input.** [Duke–Friedlander–Iwaniec](https://annals.math.princeton.edu/1995/141-2/p08) enters [§7, Lemma 6](paper.tex#L471-L497) for the exceptional-exponent result, Theorem 3 in the PDF. The modulus $M$ and reduced polynomial there are fixed before the limit. The two-lift proof above uses the complete-sum estimate in §2 of this guide independently of that result.
 
 Run `python3 -B checks/lifts.py` for finite tests of the local exclusions, ordered tuples, norm spacing and records. Run `python3 -B checks/test.py` and `python3 -B checks/emit.py --check` for all 1,332 price comparisons and the Lean inputs. The [Lean audit](formal/README.md) covers finite statements. The sieve estimates and the deduction of Theorem 2 are written proofs.
+
+An optional explicit value, $10^{24}$, for both implied constants of the lemma is derived in [APPENDIX-constant.md](APPENDIX-constant.md). It is intentionally loose and nothing above depends on it.
